@@ -6,7 +6,7 @@ O objetivo é apoiar aulas e exercícios sobre qualidade de software, testes e a
 
 Este material foi criado com base em uma aula publicada no canal do YouTube de Julio de Lima:
 
-https://youtube.com/juliodelimas
+[https://youtube.com/juliodelimas](https://youtu.be/xXBez5yhn9U)
 
 ## Objetivo do projeto
 
@@ -84,4 +84,4 @@ Se você chegou a este projeto por meio das aulas, o contexto principal é mostr
 
 Mais conteúdo no canal:
 
-https://youtube.com/juliodelimas
+[https://youtube.com/juliodelimas](https://www.youtube.com/playlist?list=PLf8x7B3nFTl0DuuWDC11GPvm95Gddxuln)
