@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banco Aula - Transferência</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-panel">
+      <div class="brand-chip">Banco Aula</div>
+      <h1>Transferir dinheiro com rapidez parece simples.</h1>
+      <p>
+        Esta tela simula uma transferência bancária para demonstrar como detalhes de interface,
+        validação e regras de negócio podem introduzir defeitos.
+      </p>
+
+      <div class="account-card">
+        <span class="account-card__label">Saldo disponível</span>
+        <strong class="account-card__value" id="availableBalance">R$ 12.450,75</strong>
+        <span class="account-card__meta">Conta principal • Agência 0001</span>
+      </div>
+
+      <ul class="highlights-list">
+        <li>Frontend puro em HTML, CSS e JavaScript</li>
+        <li>Sem integração com backend</li>
+        <li>Ideal para exercícios de testes e análise de defeitos</li>
+      </ul>
+    </section>
+
+    <section class="transfer-panel">
+      <div class="panel-header">
+        <span class="panel-header__eyebrow">Nova transferência</span>
+        <h2>Enviar valor para favorecido</h2>
+      </div>
+
+      <form id="transferForm" class="transfer-form" novalidate>
+        <div class="field-grid">
+          <label class="field">
+            <span>Nome do favorecido</span>
+            <input id="recipientName" name="recipientName" type="text" maxlength="60" placeholder="Ex.: Maria Souza" required>
+          </label>
+
+          <label class="field">
+            <span>CPF do favorecido</span>
+            <input id="recipientDocument" name="recipientDocument" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required>
+          </label>
+
+          <label class="field">
+            <span>Banco de destino</span>
+            <select id="bankName" name="bankName" required>
+              <option value="">Selecione o banco</option>
+              <option value="Banco Aula">Banco Aula</option>
+              <option value="Banco Centralizado">Banco Centralizado</option>
+              <option value="Cooperativa Azul">Cooperativa Azul</option>
+              <option value="Financeira Horizonte">Financeira Horizonte</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Tipo de conta</span>
+            <select id="accountType" name="accountType" required>
+              <option value="">Selecione</option>
+              <option value="corrente">Conta corrente</option>
+              <option value="poupanca">Conta poupança</option>
+              <option value="pagamento">Conta de pagamento</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Agência</span>
+            <input id="branchNumber" name="branchNumber" type="text" inputmode="numeric" maxlength="6" placeholder="0001" required>
+          </label>
+
+          <label class="field">
+            <span>Conta</span>
+            <input id="accountNumber" name="accountNumber" type="text" maxlength="12" placeholder="12345-6" required>
+          </label>
+
+          <label class="field field--wide">
+            <span>Valor da transferência</span>
+            <input id="transferAmount" name="transferAmount" type="text" inputmode="decimal" placeholder="R$ 0,00" required>
+          </label>
+
+          <label class="field field--wide">
+            <span>Descrição</span>
+            <input id="transferDescription" name="transferDescription" type="text" maxlength="80" placeholder="Pagamento, reserva, reembolso...">
+          </label>
+        </div>
+
+        <div id="formMessage" class="form-message" aria-live="polite"></div>
+
+        <section class="summary-card" aria-labelledby="summaryTitle">
+          <div>
+            <span class="summary-card__label">Prévia</span>
+            <h3 id="summaryTitle">Resumo da operação</h3>
+          </div>
+
+          <dl class="summary-grid">
+            <div>
+              <dt>Favorecido</dt>
+              <dd id="summaryRecipient">Não informado</dd>
+            </div>
+            <div>
+              <dt>Destino</dt>
+              <dd id="summaryBank">Não informado</dd>
+            </div>
+            <div>
+              <dt>Conta</dt>
+              <dd id="summaryAccount">Não informado</dd>
+            </div>
+            <div>
+              <dt>Valor</dt>
+              <dd id="summaryAmount">R$ 0,00</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="actions-row">
+          <button type="button" id="clearButton" class="button button--ghost">Limpar</button>
+          <button type="submit" class="button button--primary">Confirmar transferência</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
